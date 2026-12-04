@@ -1020,9 +1020,9 @@ observeEvent(input$confirm_excel_upload, {
   print(paste0("Workspace id : ", workspace_id))
 
   # ---- 1. Add table to db ----
-  conr <- dbConnect(RPostgres::Postgres(), dbname = Sys.getenv("db"),
-                    host=Sys.getenv("db_host"), port=Sys.getenv("db_port"), user=Sys.getenv("db_userid_x"),
-                    password=Sys.getenv("db_pwd_x"), options="-c search_path=madi_results")
+  conr <- dbConnect(RPostgres::Postgres(), dbname = Sys.getenv("DB_NAME"),
+                    host=Sys.getenv("DB_HOST"), port=Sys.getenv("DB_PORT"), user=Sys.getenv("DB_USER"),
+                    password=Sys.getenv("DB_PASSWORD"), options="-c search_path=madi_results")
   print("connection made")
   # make a table name
   experiment_name <- tolower(experiment_name)
