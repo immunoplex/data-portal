@@ -7,11 +7,11 @@ create_safe_db_connection <- function() {
     # Create database connection using environment variables
     conn <- DBI::dbConnect(
       RPostgres::Postgres(),
-      dbname = Sys.getenv("db"),
-      host = Sys.getenv("db_host"),
-      port = Sys.getenv("db_port"),
-      user = Sys.getenv("db_userid_x"),
-      password = Sys.getenv("db_pwd_x"),
+      dbname = Sys.getenv("DB_NAME"),
+      host = Sys.getenv("DB_HOST"),
+      port = Sys.getenv("DB_PORT"),
+      user = Sys.getenv("DB_USER"),
+      password = Sys.getenv("DB_PASSWORD"),
       options = "-c search_path=madi_dat"  # Default schema for most operations
     )
     
@@ -30,11 +30,11 @@ create_safe_db_connection <- function() {
     
     # Print debug information about environment variables
     print("DEBUG: Database connection environment variables:")
-    print(paste("  db:", Sys.getenv("db")))
-    print(paste("  db_host:", Sys.getenv("db_host")))
-    print(paste("  db_port:", Sys.getenv("db_port")))
-    print(paste("  db_userid_x:", if(nzchar(Sys.getenv("db_userid_x"))) "SET" else "NOT SET"))
-    print(paste("  db_pwd_x:", if(nzchar(Sys.getenv("db_pwd_x"))) "SET" else "NOT SET"))
+    print(paste("  DB_NAME:", Sys.getenv("DB_NAME")))
+    print(paste("  DB_HOST:", Sys.getenv("DB_HOST")))
+    print(paste("  DB_PORT:", Sys.getenv("DB_PORT")))
+    print(paste("  DB_USER:", if(nzchar(Sys.getenv("DB_USER"))) "SET" else "NOT SET"))
+    print(paste("  DB_PASSWORD:", if(nzchar(Sys.getenv("DB_PASSWORD"))) "SET" else "NOT SET"))
     
     stop(error_msg)
   })
@@ -45,11 +45,11 @@ create_db_connection_with_schema <- function(schema = "madi_dat") {
   tryCatch({
     conn <- DBI::dbConnect(
       RPostgres::Postgres(),
-      dbname = Sys.getenv("db"),
-      host = Sys.getenv("db_host"),
-      port = Sys.getenv("db_port"),
-      user = Sys.getenv("db_userid_x"),
-      password = Sys.getenv("db_pwd_x"),
+      dbname = Sys.getenv("DB_NAME"),
+      host = Sys.getenv("DB_HOST"),
+      port = Sys.getenv("DB_PORT"),
+      user = Sys.getenv("DB_USER"),
+      password = Sys.getenv("DB_PASSWORD"),
       options = paste0("-c search_path=", schema)
     )
     

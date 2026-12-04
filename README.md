@@ -30,14 +30,7 @@ The portal provides an interactive interface for data visualization, study manag
    Create a `.env` file in the project root with the following variables:
 
    ```bash
-   # Database Configuration (R Components - lowercase)
-   db=postgres
-   db_host=
-   db_port=
-   db_userid_x=
-   db_pwd_x=
-
-   # Database Configuration (Python Components - UPPERCASE)
+   # Database Configuration (used by both the R and Python components)
    DB_USER=
    DB_PASSWORD=
    DB_HOST=
@@ -121,11 +114,11 @@ The application expects a PostgreSQL database with the following schemas:
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `db` (R) / `DB_NAME` (Python) | Database name | `postgres` |
-| `db_host` (R) / `DB_HOST` (Python) | Database host | `db_link` |
-| `db_port` (R) / `DB_PORT` (Python) | Database port | `port` |
-| `db_userid_x` (R) / `DB_USER` (Python) | Database username | `user` |
-| `db_pwd_x` (R) / `DB_PASSWORD` (Python) | Database password | `xyz` |
+| `DB_NAME` | Database name | `postgres` |
+| `DB_HOST` | Database host | `db_link` |
+| `DB_PORT` | Database port | `port` |
+| `DB_USER` | Database username | `user` |
+| `DB_PASSWORD` | Database password | `xyz` |
 | `AWS_ACCESS_KEY_ID` | AWS access key | `AKIAIOSFODNN7EXAMPLE` |
 | `AWS_SECRET_ACCESS_KEY` | AWS secret key | `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY` |
 | `AWS_DEFAULT_REGION` | AWS region | `eu-west-3` |
@@ -147,14 +140,7 @@ The application expects a PostgreSQL database with the following schemas:
 
 ### Important Note on Environment Variables
 
-The application uses both R and Python components that require different naming conventions:
-
-- **R Components**: Use lowercase with underscores (e.g., `db_host`, `db_userid_x`)
-- **Python Components**: Use UPPERCASE with underscores (e.g., `DB_HOST`, `DB_USER`)
-
-Both sets of variables are required for the application to function properly:
-- R variables are used by the Shiny application and database connections
-- Python variables are used by the database engine for ImmPort integration and template processing
+The R (Shiny) and Python components read the same database variables: `DB_NAME`, `DB_HOST`, `DB_PORT`, `DB_USER` and `DB_PASSWORD`. The older lowercase R names (`db`, `db_host`, `db_port`, `db_userid_x`, `db_pwd_x`) are no longer read; if a deployment still sets them, rename them.
 
 ## Application Structure
 
